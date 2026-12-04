@@ -108,6 +108,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
 .photo { margin: 0; }
 .photo.wide { grid-column: 1 / -1; }
+.photo.single { width: min(100%, 620px); }
 .photo button { display: block; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: zoom-in; overflow: hidden; position: relative; }
 .photo img { width: 100%; height: auto; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .4s; -webkit-user-drag: none; }
 .photo button:hover img { transform: scale(1.035); }
@@ -300,20 +301,21 @@ const SERIES = [
   { no: "02", title: "園遊会に参加される愛子さま", en: "Garden Party", desc: "淡い色合いのお着物で、車窓から笑顔を向けられる愛子さま。口元に手を添えてほほえまれる、飾らない表情が印象的です。", photos: [["s2-01", 4396, 3553], ["s2-02", 4272, 3324], ["s2-03", 4798, 3199], ["s2-04", 5516, 4030]] },
   { no: "03", title: "シンガポールご出発", en: "Departure for Singapore", desc: "淡いラベンダー色の装いに真珠のネックレス。お見送りの人々一人ひとりに、明るい笑顔で応えられる出発の朝のひとときです。", photos: [["s3-01", 4898, 3526], ["s3-02", 4326, 2892], ["s3-03", 4528, 3418]] },
   { no: "04", title: "シンガポールよりご帰国", desc: "鮮やかなブルーのスーツに真珠のネックレス。夜のお出迎えに、旅の疲れを感じさせない晴れやかな笑顔で手を振られる愛子さまです。", photos: [["s4-01", 3675, 3054], ["s4-02", 4488, 3027], ["s4-03", 4960, 2987], ["s4-04", 5579, 3364], ["s4-05", 5269, 3795]] },
-  { no: "05", title: "お誕生日 上皇上皇后両陛下へのご挨拶", desc: "25歳のお誕生日。やわらかなクリーム色の装いに、リボンをあしらった帽子と真珠のネックレス。上皇上皇后両陛下へのご挨拶の折、車窓から満面の笑みで手を振られる愛子さまです。", photos: [["s5-01", 2623, 1749], ["s5-02", 3004, 2186], ["s5-03", 3013, 2451], ["s5-04", 3316, 2732], ["s5-05", 4717, 3145], ["s5-06", 4636, 4052], ["s5-07", 4501, 3768]] }
+  { no: "05", title: "お誕生日 上皇上皇后両陛下へのご挨拶", desc: "25歳のお誕生日。やわらかなクリーム色の装いに、リボンをあしらった帽子と真珠のネックレス。上皇上皇后両陛下へのご挨拶の折、車窓から満面の笑みで手を振られる愛子さまです。", photos: [["s5-01", 2623, 1749], ["s5-02", 3004, 2186], ["s5-03", 3013, 2451], ["s5-04", 3316, 2732], ["s5-05", 4717, 3145], ["s5-06", 4636, 4052], ["s5-07", 4501, 3768]] },
+  { no: "06", title: "武蔵野陵ご参拝 半蔵門より皇居へ", desc: "シンガポールご訪問のご報告のため、昭和天皇が眠る武蔵野陵を参拝された愛子さま。半蔵門から皇居へお戻りの際、落ち着いたグレーの装いで、穏やかな笑顔とともに手を振られました。", photos: [["s6-01", 3033, 3325]] }
 ];
 const flat = [];
 const list = document.getElementById("series-list");
 SERIES.forEach(s => {
   const sec = document.createElement("article");
   sec.className = "series";
-  sec.innerHTML = `<div class="series-info"><div class="series-no">${s.no}</div><h3 class="series-title">${s.title}</h3><div class="series-count">${s.photos.length} photos</div><p class="series-desc">${s.desc}</p></div><div class="photos"></div>`;
+  sec.innerHTML = `<div class="series-info"><div class="series-no">${s.no}</div><h3 class="series-title">${s.title}</h3><div class="series-count">${s.photos.length} ${s.photos.length === 1 ? "photo" : "photos"}</div><p class="series-desc">${s.desc}</p></div><div class="photos"></div>`;
   const grid = sec.querySelector(".photos");
   s.photos.forEach(([id, w, h], i) => {
     const idx = flat.length;
     flat.push({ id, series: s, n: i + 1 });
     const fig = document.createElement("figure");
-    fig.className = "photo" + (s.photos.length % 2 === 1 && i === 0 ? " wide" : "");
+    fig.className = "photo" + (s.photos.length % 2 === 1 && i === 0 ? " wide" : "") + (s.photos.length === 1 ? " single" : "");
     const label = `${s.title} ${String(i + 1).padStart(2, "0")}`;
     fig.innerHTML = `<button type="button" aria-label="${label} を拡大"><img src="img/${id}-s.jpg" width="${w}" height="${h}" alt="${label}" loading="lazy" draggable="false"><span class="hint">View / Download</span></button>`;
     fig.querySelector("button").addEventListener("click", () => openLb(idx));
